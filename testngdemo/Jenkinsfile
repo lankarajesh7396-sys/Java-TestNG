@@ -1,0 +1,19 @@
+pipeline {
+
+    agent any
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                git 'https://github.com/project.git'
+            }
+        }
+
+        stage('Execute Tests') {
+            steps {
+                sh 'mvn clean test'
+            }
+        }
+    }
+}
